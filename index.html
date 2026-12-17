@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Квиз Лололошки — 315 вопросов</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+<div class="stars" id="stars"></div>
+
+<!-- ЭКРАН ВХОДА -->
+<div id="lockScreen">
+  <div class="lock-box">
+    <div class="lock-icon">🔐</div>
+    <div class="lock-title">Квиз Лололошки</div>
+    <div class="lock-sub">Введи пароль, чтобы войти</div>
+    <input type="password" id="pwdInput" placeholder="Пароль" autocomplete="off">
+    <button id="pwdBtn">Войти</button>
+    <div id="pwdErr"></div>
+  </div>
+</div>
+
+<div class="wrap" id="mainContent" style="display:none">
+  <header>
+    <div class="logo">⚔️ КВИЗ ЛОЛОЛОШКИ</div>
+    <div class="subtitle">315 вопросов: 45 о вселенной + 30 по каждому сезону • проверь себя, мироходец</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" id="tabMain">🧭 Квиз</button>
+    <button class="tab" id="tabCustom">✏️ Свой тест</button>
+  </div>
+
+  <div id="screenMenu">
+    <div class="card">
+      <div class="start-title">Выбери викторину</div>
+      <div class="muted">Вопросы перемешиваются при каждом запуске, лучший результат сохраняется. Сложность высокая — варианты похожи друг на друга.</div>
+      <div class="season-grid" id="seasonGrid"></div>
+    </div>
+  </div>
+
+  <div id="screenQuiz" style="display:none">
+    <div class="card" id="quizCard"></div>
+  </div>
+
+  <div id="screenCustom" style="display:none">
+    <div class="card">
+      <div class="start-title">✏️ Свой тест</div>
+      <div class="muted">Добавляй свои вопросы — они хранятся в этом браузере. Другу скинь файл .json или ссылку.</div>
+      <div class="q-editor">
+        <input type="text" id="cQ" placeholder="Текст вопроса">
+        <div id="cAnswers"></div>
+        <div class="row">
+          <div class="hint">Отметь галочкой правильный вариант</div>
+          <button class="btn" onclick="addCustom()">Добавить</button>
+        </div>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+      <div class="row">
+        <button class="btn" onclick="startCustom()">▶️ Играть в свой тест</button>
+        <button class="btn ghost" onclick="clearCustom()">🗑 Удалить все</button>
+      </div>
+      <div class="divider-line"></div>
+      <div class="start-title" style="font-size:18px">📤 Отправить другу</div>
+      <div class="row">
+        <button class="btn ghost" onclick="downloadCustom()">💾 Скачать файлом .json</button>
+        <button class="btn ghost" onclick="shareCustom()">🔗 Скопировать ссылку</button>
+      </div>
+      <div class="row">
+        <label class="btn ghost file-btn">📥 Загрузить файл теста<input type="file" id="importFile" accept=".json" hidden></label>
+      </div>
+      <textarea id="importArea" placeholder="Или вставь сюда ссылку/JSON от друга и нажми кнопку"></textarea>
+      <button class="btn ghost" onclick="importFromArea()">Импортировать</button>
+    </div>
+  </div>
+
+  <footer>Сделано для поклонников MrLololoshka • не является официальным сайтом канала</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
